@@ -21,7 +21,7 @@ def load_module(name,path):
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def dump(path,obj): path.write_text(json.dumps(obj,indent=2,sort_keys=True)+"\n")
-ORDER_SQL="""SELECT order_id,line_id,customer_id,sku,ordered_qty,order_utc,due_utc,unit_price_cents
+ORDER_SQL="""SELECT order_id,line_id,customer_id,sku,ordered_qty,CAST(order_utc AS VARCHAR),CAST(due_utc AS VARCHAR),unit_price_cents
 FROM customer_order_line ORDER BY order_id,line_id"""
 def summary(path):
     con=duckdb.connect(str(path),read_only=True)
