@@ -46,6 +46,6 @@ FactoryIQ models Mack-Arthur Turbo Systems, the fictional manufacturing division
 - [Validated inventory policy comparison](https://github.com/vmtl/factoryiq/actions/runs/49636008680)
 - [Interactive dashboard and metric contract](docs/DASHBOARD.md)
 - [Download standalone dashboard](demo/index.html) (use GitHub's Download raw file button)
-- [Validated dashboard build and downloadable bundle](https://github.com/vmtl/factoryiq/actions/runs/49638102353)
+- [Validated dashboard build and downloadable bundle](https://github.com/vmtl/factoryiq/actions/runs/49638487777)
 
 Stack: Python, Parquet, DuckDB, dbt and GitHub Actions. Ghost Warehouse remains independent; future integration uses an isolated, versioned data contract, not a production database modification.
