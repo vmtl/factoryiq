@@ -3,7 +3,7 @@ Manufacturing intelligence and data engineering platform for automotive turbocha
 
 FactoryIQ models Mack-Arthur Turbo Systems, the fictional manufacturing division of Williams Performance (Ghost Warehouse supplier SUP-003). The proposed plant will produce aftermarket turbochargers and replacement CHRAs. All operational data will be synthetic; no BMW affiliation, verified fitment or real-world performance claims.
 
-**Status:** December 2025 baseline pilot validated; SQL manufacturing analytics validated (31 checks); management accounting validated (28 checks). No deployed analytics yet.
+**Status:** December 2025 baseline pilot validated; SQL manufacturing analytics validated (31 checks); management accounting validated (28 checks); predictive maintenance experiment executed (40 checks across data and model stages). No deployed analytics yet.
 
 - [Project charter and roadmap](docs/PROJECT_CHARTER.md)
 - [Operating model and capacity assumptions](docs/OPERATING_MODEL.md)
@@ -23,5 +23,8 @@ FactoryIQ models Mack-Arthur Turbo Systems, the fictional manufacturing division
 
 - [Verified manufacturing finance](https://github.com/vmtl/factoryiq/actions/runs/49569282706)
 - [Predictive maintenance research design](docs/PREDICTIVE_MAINTENANCE.md)
+
+- [Validated predictive maintenance experiment](https://github.com/vmtl/factoryiq/actions/runs/49601609161)
+- [Reliability experiment methodology and results](docs/RELIABILITY_EXPERIMENT.md)
 
 Planned stack: Python, Parquet, DuckDB, dbt and GitHub Actions. Ghost Warehouse remains independent; future integration uses an isolated, versioned data contract, not a production database modification.
