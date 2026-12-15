@@ -1,9 +1,9 @@
 with u as (
  select run_id,scenario_id,sum(revenue_cents) revenue_cents,
- sum(total_cost_cents) filter(where disposition='SHIPPED') cogs_cents,
- sum(total_cost_cents) filter(where disposition='SCRAP') scrap_loss_cents,
- sum(total_cost_cents) filter(where disposition='WIP') ending_wip_cents,
- sum(total_cost_cents) filter(where disposition='PACKED') ending_fg_cents,
+ coalesce(sum(total_cost_cents) filter(where disposition='SHIPPED'),0) cogs_cents,
+ coalesce(sum(total_cost_cents) filter(where disposition='SCRAP'),0) scrap_loss_cents,
+ coalesce(sum(total_cost_cents) filter(where disposition='WIP'),0) ending_wip_cents,
+ coalesce(sum(total_cost_cents) filter(where disposition='PACKED'),0) ending_fg_cents,
  sum(material_cents) material_issued_cents,sum(direct_labor_cents) assigned_direct_labor_cents,
  sum(variable_overhead_cents) variable_overhead_cents,sum(allocated_fixed_cents) allocated_fixed_cents
  from {{ ref('stg_fin_unit_cost') }} group by all
