@@ -68,7 +68,7 @@ def build(source, source_report, out):
     alloc_rows=[]
     events=rows("""SELECT event_id,serial_id,employee_id,
       CAST(timezone('America/Chicago',start_utc) AS DATE) d,
-      date_diff('minute',start_utc,end_utc) minutes
+      date_diff('minute',start_utc,end_utc) AS operation_minutes
       FROM production_event ORDER BY d,end_utc,event_id""")
     for event,serial,eid,day,minutes in events:
         # Original pilot uses Python round per operation, including banker's rounding.

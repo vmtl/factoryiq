@@ -26,7 +26,7 @@ jobs:
           path: build/source
       - run: python finance/build.py --source build/source/factoryiq_analytics.duckdb --source-report build/source/analytics_validation.json
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: manufacturing-finance
           path: build/finance/
