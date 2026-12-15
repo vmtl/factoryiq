@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import tempfile
 from pathlib import Path
 import duckdb
 
@@ -16,10 +17,16 @@ def main():
     if before!=manifest["finance_db_sha256"]: raise ValueError("Input changed")
     con=duckdb.connect(str(a.out/"factoryiq.duckdb"))
     con.execute("SET TimeZone='UTC'")
-    quoted=str(src.resolve()).replace("'","''")
-    con.execute(f"ATTACH '{quoted}' AS verified (READ_ONLY)")
+    reference=duckdb.connect(str(src),read_only=True)
+    reference.execute("SET TimeZone='UTC'")
+    tmp=tempfile.TemporaryDirectory()
     checks={}
     def compare(name,left,right):
+        if right.startswith('verified.'):
+            relation=right.removeprefix('verified.')
+            path=str(Path(tmp.name)/f'{name}.parquet').replace("'","''")
+            reference.execute(f"COPY (SELECT * FROM {relation}) TO '{path}' (FORMAT PARQUET)")
+            right=f"read_parquet('{path}')"
         n=con.execute(f"SELECT count(*) FROM ((SELECT * FROM {left} EXCEPT ALL SELECT * FROM {right}) UNION ALL (SELECT * FROM {right} EXCEPT ALL SELECT * FROM {left}))").fetchone()[0]
         checks[name]={"passed":n==0,"violations":n}
     for table in manifest["tables"]:
@@ -28,7 +35,8 @@ def main():
         compare("gold_"+name,f"gold.mart_{name}",f"verified.analytics.{name}")
     for name in ("raw_inventory","sku_margin","plant_statement"):
         compare("gold_fin_"+name,f"gold.mart_fin_{name}",f"verified.finance.{name}")
-    con.execute("DETACH verified")
+    reference.close()
+    tmp.cleanup()
     checks["source_unchanged"]={"passed":hashlib.sha256(src.read_bytes()).hexdigest()==before}
     exports=a.out/"gold"; exports.mkdir(exist_ok=True)
     gold={}
