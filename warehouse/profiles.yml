@@ -1,0 +1,10 @@
+factoryiq:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('FACTORYIQ_DBT_PATH', 'build/warehouse/factoryiq.duckdb') }}"
+      schema: main
+      threads: 2
+      settings:
+        TimeZone: UTC

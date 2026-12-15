@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: mart_resource_shift
+    description: Synthetic reporting model mart_resource_shift; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_station_month
+    description: Synthetic reporting model mart_station_month; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_quality_by_sku
+    description: Synthetic reporting model mart_quality_by_sku; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_daily_production
+    description: Synthetic reporting model mart_daily_production; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_order_service
+    description: Synthetic reporting model mart_order_service; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_customer_service
+    description: Synthetic reporting model mart_customer_service; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_material_balance
+    description: Synthetic reporting model mart_material_balance; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_maintenance_summary
+    description: Synthetic reporting model mart_maintenance_summary; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_tracked_cost
+    description: Synthetic reporting model mart_tracked_cost; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_fin_raw_inventory
+    description: Synthetic reporting model mart_fin_raw_inventory; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_fin_sku_margin
+    description: Synthetic reporting model mart_fin_sku_margin; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_fin_plant_statement
+    description: Synthetic reporting model mart_fin_plant_statement; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+  - name: mart_operation_fact
+    description: Synthetic reporting model mart_operation_fact; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.

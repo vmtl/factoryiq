@@ -1,0 +1,451 @@
+version: 2
+models:
+  - name: stg_material_supplier
+    description: Validated source snapshot for material_supplier; grain supplier_id.
+    columns:
+      - name: supplier_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_product
+    description: Validated source snapshot for product; grain sku.
+    columns:
+      - name: sku
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_material
+    description: Validated source snapshot for material; grain material_id.
+    columns:
+      - name: material_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_bom
+    description: Validated source snapshot for bom; grain sku, revision, material_id.
+    columns:
+      - name: sku
+        data_tests:
+          - not_null
+      - name: revision
+        data_tests:
+          - not_null
+      - name: material_id
+        data_tests:
+          - not_null
+  - name: stg_work_center
+    description: Validated source snapshot for work_center; grain station_id.
+    columns:
+      - name: station_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_resource
+    description: Validated source snapshot for resource; grain resource_id.
+    columns:
+      - name: resource_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_routing
+    description: Validated source snapshot for routing; grain family, revision, sequence.
+    columns:
+      - name: family
+        data_tests:
+          - not_null
+      - name: revision
+        data_tests:
+          - not_null
+      - name: sequence
+        data_tests:
+          - not_null
+  - name: stg_employee
+    description: Validated source snapshot for employee; grain employee_id.
+    columns:
+      - name: employee_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_customer
+    description: Validated source snapshot for customer; grain customer_id.
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_run_manifest
+    description: Validated source snapshot for run_manifest; grain run_id, scenario_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_shift_calendar
+    description: Validated source snapshot for shift_calendar; grain run_id, scenario_id, local_date, shift_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: local_date
+        data_tests:
+          - not_null
+      - name: shift_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_customer_order_line
+    description: Validated source snapshot for customer_order_line; grain run_id, scenario_id, order_id, line_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: line_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_work_order
+    description: Validated source snapshot for work_order; grain run_id, scenario_id, work_order_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: work_order_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_unit
+    description: Validated source snapshot for unit; grain run_id, scenario_id, serial_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: serial_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_production_event
+    description: Validated source snapshot for production_event; grain run_id, scenario_id, event_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: event_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_resource_state_event
+    description: Validated source snapshot for resource_state_event; grain run_id, scenario_id, event_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: event_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_material_lot
+    description: Validated source snapshot for material_lot; grain run_id, scenario_id, lot_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: lot_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_material_movement
+    description: Validated source snapshot for material_movement; grain run_id, scenario_id, movement_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: movement_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_quality_event
+    description: Validated source snapshot for quality_event; grain run_id, scenario_id, inspection_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: inspection_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_finished_goods_movement
+    description: Validated source snapshot for finished_goods_movement; grain run_id, scenario_id, movement_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: movement_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_shipment_line
+    description: Validated source snapshot for shipment_line; grain run_id, scenario_id, shipment_id, line_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: shipment_id
+        data_tests:
+          - not_null
+      - name: line_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_shipment_serial
+    description: Validated source snapshot for shipment_serial; grain run_id, scenario_id, shipment_id, line_id, serial_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: shipment_id
+        data_tests:
+          - not_null
+      - name: line_id
+        data_tests:
+          - not_null
+      - name: serial_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_receipt_ack
+    description: Validated source snapshot for receipt_ack; grain run_id, scenario_id, receipt_id, line_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: receipt_id
+        data_tests:
+          - not_null
+      - name: line_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_telemetry
+    description: Validated source snapshot for telemetry; grain run_id, scenario_id, resource_id, event_utc, sensor.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: resource_id
+        data_tests:
+          - not_null
+      - name: event_utc
+        data_tests:
+          - not_null
+      - name: sensor
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_cost_event
+    description: Validated source snapshot for cost_event; grain run_id, scenario_id, cost_event_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: cost_event_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_supplier_purchase_order
+    description: Validated source snapshot for supplier_purchase_order; grain run_id, scenario_id, po_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: po_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_maintenance_event
+    description: Validated source snapshot for maintenance_event; grain run_id, scenario_id, maintenance_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: maintenance_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_fin_unit_cost
+    description: Validated source snapshot for fin_unit_cost; grain run_id, scenario_id, serial_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: serial_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_fin_payroll_day
+    description: Validated source snapshot for fin_payroll_day; grain run_id, scenario_id, local_date, employee_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: local_date
+        data_tests:
+          - not_null
+      - name: employee_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_fin_fixed_overhead_day
+    description: Validated source snapshot for fin_fixed_overhead_day; grain run_id, scenario_id, local_date.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: local_date
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']
+  - name: stg_fin_fixed_allocation_event
+    description: Validated source snapshot for fin_fixed_allocation_event; grain run_id, scenario_id, event_id.
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+      - name: event_id
+        data_tests:
+          - not_null
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              values: ['synthetic']

@@ -1,0 +1,68 @@
+version: 2
+sources:
+  - name: bronze
+    schema: bronze
+    description: Immutable typed snapshot of validated synthetic source artifacts; source file and content hashes in ingestion manifest.
+    tables:
+      - name: material_supplier
+        description: material_supplier at its original source grain.
+      - name: product
+        description: product at its original source grain.
+      - name: material
+        description: material at its original source grain.
+      - name: bom
+        description: bom at its original source grain.
+      - name: work_center
+        description: work_center at its original source grain.
+      - name: resource
+        description: resource at its original source grain.
+      - name: routing
+        description: routing at its original source grain.
+      - name: employee
+        description: employee at its original source grain.
+      - name: customer
+        description: customer at its original source grain.
+      - name: run_manifest
+        description: run_manifest at its original source grain.
+      - name: shift_calendar
+        description: shift_calendar at its original source grain.
+      - name: customer_order_line
+        description: customer_order_line at its original source grain.
+      - name: work_order
+        description: work_order at its original source grain.
+      - name: unit
+        description: unit at its original source grain.
+      - name: production_event
+        description: production_event at its original source grain.
+      - name: resource_state_event
+        description: resource_state_event at its original source grain.
+      - name: material_lot
+        description: material_lot at its original source grain.
+      - name: material_movement
+        description: material_movement at its original source grain.
+      - name: quality_event
+        description: quality_event at its original source grain.
+      - name: finished_goods_movement
+        description: finished_goods_movement at its original source grain.
+      - name: shipment_line
+        description: shipment_line at its original source grain.
+      - name: shipment_serial
+        description: shipment_serial at its original source grain.
+      - name: receipt_ack
+        description: receipt_ack at its original source grain.
+      - name: telemetry
+        description: telemetry at its original source grain.
+      - name: cost_event
+        description: cost_event at its original source grain.
+      - name: supplier_purchase_order
+        description: supplier_purchase_order at its original source grain.
+      - name: maintenance_event
+        description: maintenance_event at its original source grain.
+      - name: fin_unit_cost
+        description: fin_unit_cost at its original source grain.
+      - name: fin_payroll_day
+        description: fin_payroll_day at its original source grain.
+      - name: fin_fixed_overhead_day
+        description: fin_fixed_overhead_day at its original source grain.
+      - name: fin_fixed_allocation_event
+        description: fin_fixed_allocation_event at its original source grain.

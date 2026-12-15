@@ -1,0 +1,47 @@
+name: dbt manufacturing warehouse
+on:
+  push:
+    paths:
+      - 'warehouse/**'
+      - '.github/workflows/warehouse.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  warehouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FACTORYIQ_DBT_PATH: ${{ github.workspace }}/build/warehouse/factoryiq.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r warehouse/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: manufacturing-pilot
+          run-id: 49553803965
+          github-token: ${{ github.token }}
+          path: build/pilot-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: manufacturing-finance
+          run-id: 49569282706
+          github-token: ${{ github.token }}
+          path: build/finance-source
+      - run: python warehouse/ingest.py --pilot build/pilot-source --finance build/finance-source --out build/warehouse
+      - run: dbt build --project-dir warehouse --profiles-dir warehouse
+      - run: cp warehouse/target/run_results.json build/warehouse/dbt_build_results.json
+      - run: dbt docs generate --project-dir warehouse --profiles-dir warehouse
+      - run: cp warehouse/target/manifest.json warehouse/target/catalog.json warehouse/target/index.html build/warehouse/
+      - run: pip freeze > build/warehouse/resolved_dependencies.txt
+      - run: python warehouse/verify.py --out build/warehouse --finance build/finance-source
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: manufacturing-dbt-warehouse
+          path: build/warehouse/
+          retention-days: 30
