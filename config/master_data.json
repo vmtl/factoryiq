@@ -1,0 +1,880 @@
+{
+  "version": "0.2.0",
+  "source_type": "synthetic",
+  "suppliers": [
+    {
+      "id": "RM-S01",
+      "name": "Fictional Cast Housing Supplier",
+      "lead_days": 12,
+      "currency": "USD",
+      "synthetic": true
+    },
+    {
+      "id": "RM-S02",
+      "name": "Fictional Rotating Component Supplier",
+      "lead_days": 15,
+      "currency": "USD",
+      "synthetic": true
+    },
+    {
+      "id": "RM-S03",
+      "name": "Fictional Bearings and Seals Supplier",
+      "lead_days": 8,
+      "currency": "USD",
+      "synthetic": true
+    },
+    {
+      "id": "RM-S04",
+      "name": "Fictional Hardware and Actuator Supplier",
+      "lead_days": 10,
+      "currency": "USD",
+      "synthetic": true
+    },
+    {
+      "id": "RM-S05",
+      "name": "Fictional Packaging Supplier",
+      "lead_days": 5,
+      "currency": "USD",
+      "synthetic": true
+    }
+  ],
+  "materials": [
+    {
+      "id": "MAT-CH-C",
+      "name": "compact Center housing",
+      "supplier_id": "RM-S01",
+      "uom": "EA",
+      "standard_cost_cents": 2800
+    },
+    {
+      "id": "MAT-CW-C",
+      "name": "compact Compressor wheel",
+      "supplier_id": "RM-S02",
+      "uom": "EA",
+      "standard_cost_cents": 3200
+    },
+    {
+      "id": "MAT-TW-C",
+      "name": "compact Turbine shaft/wheel",
+      "supplier_id": "RM-S02",
+      "uom": "EA",
+      "standard_cost_cents": 4800
+    },
+    {
+      "id": "MAT-BK-C",
+      "name": "compact Bearing/seal kit",
+      "supplier_id": "RM-S03",
+      "uom": "EA",
+      "standard_cost_cents": 2600
+    },
+    {
+      "id": "MAT-CO-C",
+      "name": "compact Compressor housing",
+      "supplier_id": "RM-S01",
+      "uom": "EA",
+      "standard_cost_cents": 3400
+    },
+    {
+      "id": "MAT-TS-C",
+      "name": "compact Single-scroll turbine housing",
+      "supplier_id": "RM-S01",
+      "uom": "EA",
+      "standard_cost_cents": 4400
+    },
+    {
+      "id": "MAT-TT-C",
+      "name": "compact Twin-scroll turbine housing",
+      "supplier_id": "RM-S01",
+      "uom": "EA",
+      "standard_cost_cents": 5600
+    },
+    {
+      "id": "MAT-AC-C",
+      "name": "compact Actuator assembly",
+      "supplier_id": "RM-S04",
+      "uom": "EA",
+      "standard_cost_cents": 3800
+    },
+    {
+      "id": "MAT-CH-L",
+      "name": "large Center housing",
+      "supplier_id": "RM-S01",
+      "uom": "EA",
+      "standard_cost_cents": 3500
+    },
+    {
+      "id": "MAT-CW-L",
+      "name": "large Compressor wheel",
+      "supplier_id": "RM-S02",
+      "uom": "EA",
+      "standard_cost_cents": 4000
+    },
+    {
+      "id": "MAT-TW-L",
+      "name": "large Turbine shaft/wheel",
+      "supplier_id": "RM-S02",
+      "uom": "EA",
+      "standard_cost_cents": 6000
+    },
+    {
+      "id": "MAT-BK-L",
+      "name": "large Bearing/seal kit",
+      "supplier_id": "RM-S03",
+      "uom": "EA",
+      "standard_cost_cents": 3250
+    },
+    {
+      "id": "MAT-CO-L",
+      "name": "large Compressor housing",
+      "supplier_id": "RM-S01",
+      "uom": "EA",
+      "standard_cost_cents": 4250
+    },
+    {
+      "id": "MAT-TS-L",
+      "name": "large Single-scroll turbine housing",
+      "supplier_id": "RM-S01",
+      "uom": "EA",
+      "standard_cost_cents": 5500
+    },
+    {
+      "id": "MAT-TT-L",
+      "name": "large Twin-scroll turbine housing",
+      "supplier_id": "RM-S01",
+      "uom": "EA",
+      "standard_cost_cents": 7000
+    },
+    {
+      "id": "MAT-AC-L",
+      "name": "large Actuator assembly",
+      "supplier_id": "RM-S04",
+      "uom": "EA",
+      "standard_cost_cents": 4750
+    },
+    {
+      "id": "MAT-HW",
+      "name": "Assembly hardware kit",
+      "supplier_id": "RM-S04",
+      "uom": "EA",
+      "standard_cost_cents": 1200
+    },
+    {
+      "id": "MAT-PK-T",
+      "name": "Full turbo packaging kit",
+      "supplier_id": "RM-S05",
+      "uom": "EA",
+      "standard_cost_cents": 850
+    },
+    {
+      "id": "MAT-PK-C",
+      "name": "CHRA packaging kit",
+      "supplier_id": "RM-S05",
+      "uom": "EA",
+      "standard_cost_cents": 500
+    }
+  ],
+  "bom": [
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-CH-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-CW-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-TW-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-BK-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-CO-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-TS-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-AC-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-HW",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-01",
+      "revision": "R01",
+      "material_id": "MAT-PK-T",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "PKG"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-CH-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-CW-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-TW-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-BK-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-CO-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-TS-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-AC-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-HW",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "revision": "R01",
+      "material_id": "MAT-PK-T",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "PKG"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-CH-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-CW-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-TW-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-BK-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-CO-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-TT-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-AC-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-HW",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "revision": "R01",
+      "material_id": "MAT-PK-T",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "PKG"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-CH-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-CW-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-TW-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-BK-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-CO-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-TT-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-AC-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-HW",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "revision": "R01",
+      "material_id": "MAT-PK-T",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "PKG"
+    },
+    {
+      "sku": "WP-CH-01",
+      "revision": "R01",
+      "material_id": "MAT-CH-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-CH-01",
+      "revision": "R01",
+      "material_id": "MAT-CW-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-CH-01",
+      "revision": "R01",
+      "material_id": "MAT-TW-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-CH-01",
+      "revision": "R01",
+      "material_id": "MAT-BK-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-CH-01",
+      "revision": "R01",
+      "material_id": "MAT-PK-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "PKG"
+    },
+    {
+      "sku": "WP-CH-02",
+      "revision": "R01",
+      "material_id": "MAT-CH-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-CH-02",
+      "revision": "R01",
+      "material_id": "MAT-CW-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-CH-02",
+      "revision": "R01",
+      "material_id": "MAT-TW-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-CH-02",
+      "revision": "R01",
+      "material_id": "MAT-BK-L",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "START"
+    },
+    {
+      "sku": "WP-CH-02",
+      "revision": "R01",
+      "material_id": "MAT-PK-C",
+      "quantity": 1,
+      "uom": "EA",
+      "issue_stage": "PKG"
+    }
+  ],
+  "resources": [
+    {
+      "id": "FIN-01",
+      "station_id": "FIN",
+      "asset_class": "precision finishing cell",
+      "modeled_failure_interval_hours": 160,
+      "modeled_repair_minutes": 45,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "FIN-02",
+      "station_id": "FIN",
+      "asset_class": "precision finishing cell",
+      "modeled_failure_interval_hours": 160,
+      "modeled_repair_minutes": 45,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "ROT-01",
+      "station_id": "ROT",
+      "asset_class": "assembly bench",
+      "modeled_failure_interval_hours": 300,
+      "modeled_repair_minutes": 20,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "ROT-02",
+      "station_id": "ROT",
+      "asset_class": "assembly bench",
+      "modeled_failure_interval_hours": 300,
+      "modeled_repair_minutes": 20,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "BAL-01",
+      "station_id": "BAL",
+      "asset_class": "balancing cell",
+      "modeled_failure_interval_hours": 120,
+      "modeled_repair_minutes": 60,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "ASM-01",
+      "station_id": "ASM",
+      "asset_class": "assembly bench",
+      "modeled_failure_interval_hours": 300,
+      "modeled_repair_minutes": 20,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "ASM-02",
+      "station_id": "ASM",
+      "asset_class": "assembly bench",
+      "modeled_failure_interval_hours": 300,
+      "modeled_repair_minutes": 20,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "TST-01",
+      "station_id": "TST",
+      "asset_class": "functional test cell",
+      "modeled_failure_interval_hours": 140,
+      "modeled_repair_minutes": 45,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "QC-01",
+      "station_id": "QC",
+      "asset_class": "inspection bench",
+      "modeled_failure_interval_hours": 400,
+      "modeled_repair_minutes": 20,
+      "maintenance_interval_operating_hours": 80
+    },
+    {
+      "id": "PKG-01",
+      "station_id": "PKG",
+      "asset_class": "packing bench",
+      "modeled_failure_interval_hours": 400,
+      "modeled_repair_minutes": 15,
+      "maintenance_interval_operating_hours": 80
+    }
+  ],
+  "employees": [
+    {
+      "id": "EMP-A-FIN-01",
+      "role": "operator",
+      "resource_id": "FIN-01",
+      "shift": "A",
+      "hourly_rate_cents": 3000
+    },
+    {
+      "id": "EMP-A-FIN-02",
+      "role": "operator",
+      "resource_id": "FIN-02",
+      "shift": "A",
+      "hourly_rate_cents": 3000
+    },
+    {
+      "id": "EMP-A-ROT-01",
+      "role": "operator",
+      "resource_id": "ROT-01",
+      "shift": "A",
+      "hourly_rate_cents": 2600
+    },
+    {
+      "id": "EMP-A-ROT-02",
+      "role": "operator",
+      "resource_id": "ROT-02",
+      "shift": "A",
+      "hourly_rate_cents": 2600
+    },
+    {
+      "id": "EMP-A-BAL-01",
+      "role": "operator",
+      "resource_id": "BAL-01",
+      "shift": "A",
+      "hourly_rate_cents": 3100
+    },
+    {
+      "id": "EMP-A-ASM-01",
+      "role": "operator",
+      "resource_id": "ASM-01",
+      "shift": "A",
+      "hourly_rate_cents": 2600
+    },
+    {
+      "id": "EMP-A-ASM-02",
+      "role": "operator",
+      "resource_id": "ASM-02",
+      "shift": "A",
+      "hourly_rate_cents": 2600
+    },
+    {
+      "id": "EMP-A-TST-01",
+      "role": "operator",
+      "resource_id": "TST-01",
+      "shift": "A",
+      "hourly_rate_cents": 3000
+    },
+    {
+      "id": "EMP-A-QC-01",
+      "role": "operator",
+      "resource_id": "QC-01",
+      "shift": "A",
+      "hourly_rate_cents": 2800
+    },
+    {
+      "id": "EMP-A-PKG-01",
+      "role": "operator",
+      "resource_id": "PKG-01",
+      "shift": "A",
+      "hourly_rate_cents": 2200
+    },
+    {
+      "id": "EMP-A-material_handler",
+      "role": "material_handler",
+      "resource_id": null,
+      "shift": "A",
+      "hourly_rate_cents": 2300
+    },
+    {
+      "id": "EMP-A-shift_lead",
+      "role": "shift_lead",
+      "resource_id": null,
+      "shift": "A",
+      "hourly_rate_cents": 3400
+    },
+    {
+      "id": "EMP-B-FIN-01",
+      "role": "operator",
+      "resource_id": "FIN-01",
+      "shift": "B",
+      "hourly_rate_cents": 3000
+    },
+    {
+      "id": "EMP-B-FIN-02",
+      "role": "operator",
+      "resource_id": "FIN-02",
+      "shift": "B",
+      "hourly_rate_cents": 3000
+    },
+    {
+      "id": "EMP-B-ROT-01",
+      "role": "operator",
+      "resource_id": "ROT-01",
+      "shift": "B",
+      "hourly_rate_cents": 2600
+    },
+    {
+      "id": "EMP-B-ROT-02",
+      "role": "operator",
+      "resource_id": "ROT-02",
+      "shift": "B",
+      "hourly_rate_cents": 2600
+    },
+    {
+      "id": "EMP-B-BAL-01",
+      "role": "operator",
+      "resource_id": "BAL-01",
+      "shift": "B",
+      "hourly_rate_cents": 3100
+    },
+    {
+      "id": "EMP-B-ASM-01",
+      "role": "operator",
+      "resource_id": "ASM-01",
+      "shift": "B",
+      "hourly_rate_cents": 2600
+    },
+    {
+      "id": "EMP-B-ASM-02",
+      "role": "operator",
+      "resource_id": "ASM-02",
+      "shift": "B",
+      "hourly_rate_cents": 2600
+    },
+    {
+      "id": "EMP-B-TST-01",
+      "role": "operator",
+      "resource_id": "TST-01",
+      "shift": "B",
+      "hourly_rate_cents": 3000
+    },
+    {
+      "id": "EMP-B-QC-01",
+      "role": "operator",
+      "resource_id": "QC-01",
+      "shift": "B",
+      "hourly_rate_cents": 2800
+    },
+    {
+      "id": "EMP-B-PKG-01",
+      "role": "operator",
+      "resource_id": "PKG-01",
+      "shift": "B",
+      "hourly_rate_cents": 2200
+    },
+    {
+      "id": "EMP-B-material_handler",
+      "role": "material_handler",
+      "resource_id": null,
+      "shift": "B",
+      "hourly_rate_cents": 2300
+    },
+    {
+      "id": "EMP-B-shift_lead",
+      "role": "shift_lead",
+      "resource_id": null,
+      "shift": "B",
+      "hourly_rate_cents": 3400
+    },
+    {
+      "id": "EMP-D-maintenance_technician",
+      "role": "maintenance_technician",
+      "resource_id": null,
+      "shift": "D",
+      "hourly_rate_cents": 3500
+    },
+    {
+      "id": "EMP-D-production_planner",
+      "role": "production_planner",
+      "resource_id": null,
+      "shift": "D",
+      "hourly_rate_cents": 3600
+    },
+    {
+      "id": "EMP-D-quality_engineer",
+      "role": "quality_engineer",
+      "resource_id": null,
+      "shift": "D",
+      "hourly_rate_cents": 4200
+    }
+  ],
+  "customers": [
+    {
+      "id": "CUS-GW",
+      "name": "Ghost Warehouse",
+      "channel": "prospective_unmapped",
+      "active_in_pilot": false
+    },
+    {
+      "id": "CUS-W01",
+      "name": "Fictional Wholesale Account A",
+      "channel": "wholesale",
+      "active_in_pilot": true
+    },
+    {
+      "id": "CUS-W02",
+      "name": "Fictional Wholesale Account B",
+      "channel": "wholesale",
+      "active_in_pilot": true
+    },
+    {
+      "id": "CUS-D01",
+      "name": "Fictional Direct Account",
+      "channel": "direct",
+      "active_in_pilot": true
+    }
+  ],
+  "cost_model": {
+    "currency": "USD",
+    "labor_burden_pct": 25,
+    "paid_minutes_per_shift": 480,
+    "day_support_paid_minutes": 480,
+    "fixed_overhead_cents_per_workday": 65000,
+    "variable_overhead_cents_per_resource_run_hour": 900,
+    "price_list": [
+      {
+        "sku": "WP-TC-SS-01",
+        "unit_price_cents": 42000
+      },
+      {
+        "sku": "WP-TC-SS-02",
+        "unit_price_cents": 51000
+      },
+      {
+        "sku": "WP-TC-TS-01",
+        "unit_price_cents": 49000
+      },
+      {
+        "sku": "WP-TC-TS-02",
+        "unit_price_cents": 59000
+      },
+      {
+        "sku": "WP-CH-01",
+        "unit_price_cents": 25000
+      },
+      {
+        "sku": "WP-CH-02",
+        "unit_price_cents": 31000
+      }
+    ],
+    "recognition": "Revenue on dispatch as a modeled transfer-of-control assumption. Material and conversion costs accumulate in WIP, transfer to FG when released and packed, then to COGS on dispatch; scrap loss separate, rework incremental; idle labor and unallocated fixed overhead period expense. No double count. No tax or financing."
+  }
+}

@@ -1,5 +1,6 @@
-# Williams Performance — proposed plant operating model
-Design v0.1.0 | 2026-12-14 | All quantities, cycle times and staffing below are synthetic design assumptions, not empirical manufacturing specifications.
+# Mack-Arthur Plant 01 — proposed operating model
+Mack-Arthur Turbo Systems, a division of Williams Performance (SUP-003).
+Design v0.2.0 | 2026-12-15 | All quantities, cycle times and staffing below are synthetic design assumptions, not empirical manufacturing specifications.
 
 ## Scope
 One fictional aftermarket turbocharger finishing and assembly plant. Purchase cast housings, rotating components, bearings and hardware; do not simulate foundry operations, wheel casting or real engineering qualification. A single-scroll and a twin-scroll unit are both single turbochargers with different turbine housing configurations. Replacement CHRAs are separate sellable assemblies. Six proposed SKUs, two generic variants per family; no verified vehicle fitment.

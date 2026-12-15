@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "proposed_synthetic_design",
   "facility": {
     "id": "WP-PLT-01",
@@ -30,7 +30,9 @@
     ],
     "pilot_start": "2025-12-01",
     "pilot_end": "2025-12-31",
-    "holiday_calendar": "not modeled in v0.1"
+    "holiday_calendar": "not modeled in v0.2",
+    "division": "Mack-Arthur Turbo Systems",
+    "name": "Mack-Arthur Plant 01"
   },
   "stations": [
     {

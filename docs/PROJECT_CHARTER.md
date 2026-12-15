@@ -1,11 +1,12 @@
 # FactoryIQ — project charter
 Status: proposed design baseline, 2026-12-14. Owner: Eric Williams.
+Branding decision 2026-12-15: Mack-Arthur Turbo Systems, a division of Williams Performance; facility Mack-Arthur Plant 01 (WP-PLT-01). FactoryIQ remains the analytics platform.
 
 ## Business
 Williams Performance (Ghost Warehouse supplier SUP-003) is a fictional performance parts manufacturer. FactoryIQ models a proposed turbocharger manufacturing facility as a separate portfolio project. Ghost Warehouse is a prospective downstream customer. Existing supplier master assumptions: 10-day lead time, 98% on-time delivery target, USD 2,000 minimum order. These are synthetic targets, not observed results.
 
 ## Operating model
-Start with one facility, two shifts and three product families: single turbo, twin-scroll turbo, and replacement center housing rotating assembly (CHRA). Exact variants, capacity and sourcing remain design assumptions. Buy cast housings, wheels, bearings and fasteners; model precision finishing, inspection, assembly, balancing, final test, packaging and dispatch. Separate raw materials, work in progress, quarantine and finished goods. Track lots, serials, work orders, machine states, shift staffing, scrap and rework. Do not claim actual engineering fitment or safety certification.
+Start with one facility, two shifts and three product families: single-scroll turbo, twin-scroll turbo, and replacement center housing rotating assembly (CHRA). Exact variants, capacity and sourcing remain design assumptions. Buy cast housings, wheels, bearings and fasteners; model precision finishing, inspection, assembly, balancing, final test, packaging and dispatch. Separate raw materials, work in progress, quarantine and finished goods. Track lots, serials, work orders, machine states, shift staffing, scrap and rework. Do not claim actual engineering fitment or safety certification.
 
 ## Integration boundary
 Ghost Warehouse catalog generator does not explicitly include turbochargers. Use a separate proposed SKU extension with stable FactoryIQ IDs and nullable Ghost Warehouse SKU mappings. Do not overwrite existing catalog records, alter Neon, or claim historical turbocharger transactions. Confirm mapping and purchase order/receipt contract before integration. Source: https://github.com/vmtl/ghost-warehouse/blob/b2b82f0645067fec9754c2e5226b96305949ad3e/data/suppliers.csv and scripts/generate_products.py at the same commit.
