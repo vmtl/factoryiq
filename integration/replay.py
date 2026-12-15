@@ -163,14 +163,14 @@ def main():
     con=duckdb.connect(str(db),read_only=True);con.execute("SET TimeZone='UTC'")
     meta=con.execute("select run_id,scenario_id,source_type,start_date,end_date from silver.stg_run_manifest").fetchall()
     assert len(meta)==1 and meta[0][1:]==("annual_baseline","synthetic",START,END)
-    rel=con.execute("""select u.serial_id,u.sku,cast(timezone('America/Chicago',f.event_utc) as date) release_date, f.event_utc
+    rel=con.execute("""select u.serial_id,u.sku,cast(timezone('America/Chicago',f.event_utc) as date) release_date, strftime(f.event_utc, '%Y-%m-%dT%H:%M:%S.%fZ') source_release_utc
        from silver.stg_finished_goods_movement f join silver.stg_unit u using(run_id,scenario_id,serial_id)
        where f.to_state='PACKED' order by u.sku,f.event_utc,u.serial_id""").fetchall()
     sku_totals=dict(con.execute("select sku,released_units from gold.mart_quality_by_sku").fetchall())
     ghost_orders=con.execute("select count(*) from silver.stg_customer_order_line where customer_id='CUS-GW'").fetchone()[0]
     con.close()
     assert ghost_orders==0 and len(rel)==20577==sum(sku_totals.values()) and len({r[0] for r in rel})==len(rel)
-    releases=[dict(serial_id=x[0],factory_sku=x[1],release_date=x[2],source_release_utc=x[3].isoformat()) for x in rel]
+    releases=[dict(serial_id=x[0],factory_sku=x[1],release_date=x[2],source_release_utc=x[3]) for x in rel]
     assert all(START<=r["release_date"]<=END and r["factory_sku"] in PLAN for r in releases)
     assert all(sum(r["factory_sku"]==s for r in releases)==n for s,n in sku_totals.items())
     allocated=reserve(releases);assert all(sum(r["factory_sku"]==s for r in allocated)==n//5 for s,n in sku_totals.items())
