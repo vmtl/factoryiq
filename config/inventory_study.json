@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "source_type": "synthetic",
+  "annual_warehouse_run": 49632249877,
+  "forecast_run": 49634163554,
+  "forecast_artifact": 16924531593,
+  "weekly_start_cap": 440,
+  "finished_goods_pre_dispatch_cap": 500,
+  "workdays_per_week": 5,
+  "planned_minutes_per_resource_day": 900,
+  "station_budget_fraction": 0.8,
+  "holding_cost_cents_per_unit_week": 100,
+  "backlog_penalty_cents_per_unit_week": [
+    200,
+    500,
+    1000,
+    2000
+  ],
+  "policies": [
+    "fixed_80",
+    "fixed_88",
+    "net_forecast",
+    "net_q80",
+    "net_q90"
+  ],
+  "fixed_daily_starts_80": {
+    "WP-TC-SS-01": 18,
+    "WP-TC-SS-02": 18,
+    "WP-TC-TS-01": 14,
+    "WP-TC-TS-02": 14,
+    "WP-CH-01": 8,
+    "WP-CH-02": 8
+  },
+  "fixed_daily_starts_88": {
+    "WP-TC-SS-01": 20,
+    "WP-TC-SS-02": 20,
+    "WP-TC-TS-01": 15,
+    "WP-TC-TS-02": 15,
+    "WP-CH-01": 9,
+    "WP-CH-02": 9
+  }
+}
