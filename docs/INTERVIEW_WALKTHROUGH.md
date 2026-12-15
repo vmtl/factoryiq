@@ -19,6 +19,9 @@ FactoryIQ is an AI-assisted portfolio project for a fictional turbocharger manuf
 ## Annual service case study (90 seconds)
 The separate full-year baseline shipped 98.01% of ordered units, yet only 26.61% of matured order lines arrived on time and in full. The question was whether changing planning targets and replenishment on existing modeled equipment could improve customer service. In the validated experiment, 84/day raised OTIF to 79.39% and 88/day to 99.87%; ending inventory increased from $112,604.50 in the control to $372,027.22 and $624,157.98 respectively. No actual factory, revenue or investment result. Explain that the plan also changes stock policy, one realization is insufficient, and total inventory represents capital tied up rather than a direct P&L expense. Before presenting, personally recreate the comparison using the underlying CSV or a grouped SQL query and explain why the highest service target need not be the best policy.
 
+## Demand planning case (in development)
+Describe the objective as forecasting ordered demand, not sales or shipped units, at SKU/week grain. Explain chronological validation and test, simple benchmarks, WAPE versus bias, and how an availability buffer affects modeled unmet and excess units. Do not report results before validation or equate target coverage with actual OTIF. See docs/DEMAND_FORECAST.md for hands-on SQL and calculation exercises.
+
 ## Role-specific emphasis
 Data analyst: business metrics, denominator choice, cost/revenue and recommendation. Data engineer: ingestion, schema/grain, foreign keys, Parquet, dbt lineage, repeatable CI, parity checks. Data scientist: assumptions, target definition, leakage, baselines, model comparison, negative control and uncertainty. For any role, explain the actual work you understand, not every tool in the README.
 

@@ -1,0 +1,35 @@
+name: Weekly demand forecasting study
+on:
+  push:
+    paths:
+      - 'forecast/**'
+      - 'config/demand_forecast.json'
+      - '.github/workflows/forecast.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s forecast -p 'test_*.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49632249877
+          name: annual-dbt-warehouse
+          github-token: ${{ github.token }}
+          path: build/warehouse-source
+      - run: python forecast/run.py --source build/warehouse-source --out build/forecast
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: demand-forecast-study
+          path: build/forecast/
+          retention-days: 30
