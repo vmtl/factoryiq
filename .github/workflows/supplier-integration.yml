@@ -1,0 +1,36 @@
+name: FactoryIQ Ghost Warehouse supplier replay
+on:
+  push:
+    paths:
+      - 'integration/**'
+      - '.github/workflows/supplier-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt playwright==1.51.0
+      - run: python -m unittest discover -s integration -p 'test_replay.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49632249877
+          name: annual-dbt-warehouse
+          github-token: ${{ github.token }}
+          path: build/supplier-source
+      - run: python integration/replay.py --warehouse build/supplier-source --out build/supplier
+      - run: python integration/publish.py --report build/supplier/report.json --out build/supplier/web
+      - run: if ! command -v google-chrome && ! command -v chromium; then python -m playwright install --with-deps chromium; fi
+      - run: python integration/test_web.py --site build/supplier/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: factoryiq-ghost-warehouse-replay
+          path: build/supplier/
+          retention-days: 30
