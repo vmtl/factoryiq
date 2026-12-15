@@ -1,0 +1,42 @@
+{
+  "version": "0.9.0",
+  "source_type": "synthetic",
+  "source_annual_run": 49606411563,
+  "source_commit": "2b254ec84a034b7a17f6f389149c0e207d7fc8d4",
+  "seed": 20250101,
+  "plans": {
+    "control_80": [
+      18,
+      18,
+      14,
+      14,
+      8,
+      8
+    ],
+    "buffer_84": [
+      19,
+      19,
+      15,
+      15,
+      8,
+      8
+    ],
+    "buffer_88": [
+      20,
+      20,
+      15,
+      15,
+      9,
+      9
+    ]
+  },
+  "sku_order": [
+    "WP-TC-SS-01",
+    "WP-TC-SS-02",
+    "WP-TC-TS-01",
+    "WP-TC-TS-02",
+    "WP-CH-01",
+    "WP-CH-02"
+  ],
+  "selection_rule": "Compare delivery OTIF, dispatch fill, operating surplus, stock value, and WIP; no automatic recommendation from one stochastic realization."
+}

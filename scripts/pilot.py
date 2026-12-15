@@ -173,6 +173,11 @@ def simulate(seed=None, config_dir=None):
             customer=[x["id"] for x in m["customers"] if x["active_in_pilot"]][(day+i)%3]
             demand=max(1,round(qty*rng.uniform(p["demand_multiplier_min"],p["demand_multiplier_max"])))
             oid=f"SO-{day+1:03d}-{i+1:02d}"
+            if "fixed_demand_by_order" in p:
+                fixed=p["fixed_demand_by_order"][oid]
+                if fixed["sku"]!=sku or fixed["quantity"]<=0:
+                    raise ValueError(f"Invalid fixed demand for {oid}")
+                demand=fixed["quantity"]
             due=t+p["customer_due_days"]*1440
             fact("customer_order_line",oid,"1",customer,sku,demand,ts(t),ts(due),prices[sku])
             orders[sku].append({"id":oid,"left":demand,"due":due})

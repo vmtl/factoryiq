@@ -1,0 +1,57 @@
+name: Production planning service experiment
+on:
+  push:
+    paths:
+      - 'experiments/service/**'
+      - 'config/service_experiment.json'
+      - '.github/workflows/service.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scenarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [control_80, buffer_84, buffer_88]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: annual-manufacturing-history
+          run-id: 49606411563
+          github-token: ${{ github.token }}
+          path: build/annual-source
+      - run: python experiments/service/run.py --source build/annual-source --scenario ${{ matrix.scenario }} --out build/service
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: service-${{ matrix.scenario }}
+          path: build/service/evidence/
+          retention-days: 30
+  compare:
+    needs: scenarios
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: service-*
+          path: build/scenarios
+      - run: python experiments/service/compare.py --inputs build/scenarios --out build/comparison
+      - uses: actions/upload-artifact@v4
+        with:
+          name: service-comparison
+          path: build/comparison/
+          retention-days: 30
