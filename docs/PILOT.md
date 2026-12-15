@@ -1,0 +1,14 @@
+# December 2025 pilot — Mack-Arthur Plant 01
+Status: implementation candidate, awaiting CI. All data synthetic.
+
+## Policies
+23 weekdays, two shifts; 80 planned starts per workday (1,840 planned units), SKU mix 18/18/14/14/8/8. Actual starts depend on WIP cap, material and workstation availability. No initial WIP or finished goods; explicit opening raw-material lots cover estimated lead-time consumption plus four workdays. Reorder at lead-time consumption plus three days using inventory position (on hand plus open orders); order at least seven workdays of demand. Suppliers arrive on deterministic calendar lead times; no supplier delay experiment yet. FIFO raw lots and finished goods; customer demand varies 75–125% of plan, five calendar-day due dates, two-day shipping transit. Three fictional customers; Ghost Warehouse excluded from pilot.
+
+## Engine
+Minute-resolution finite-resource scheduling. Operations are nonpreemptive and cannot cross breaks or shift boundaries; queues persist overnight. One assigned operator per workstation per shift. Breakdown threshold sampled from exponential operating-time intervals; failure is recognized at operation completion (not within-cycle). Preventive maintenance after operating-time threshold. One daytime technician, repairs queue and cannot overlap production. Maintenance can occur during a production break; resource state labels breaks separately. Quality failures at test/inspection can trigger one rework route and retest or scrap. No extra replacement materials on rework in this first abstraction. Packaging issued at packing, other BOM materials at first operation. Finished goods allocated FIFO to open orders at end of day; receipts only within pilot horizon. Due dates are demand targets, not guaranteed.
+
+## Reproducibility and evidence
+Run python -m unittest discover -s tests -v and python scripts/pilot.py after installing requirements.txt. Output build/pilot/factoryiq.duckdb, one Parquet file per table, validation.json. CI publishes artifact; generated binaries are not committed. Same seed/config should produce identical in-memory rows. Parquet is a snapshot export, not yet a partitioned medallion pipeline. Config hash is recorded in run_manifest.
+
+## Limitations
+Single baseline, fixed standard cycle times, no changeovers or operator absences, no calendar holidays, no real telemetry (table reserved and empty), no empirical machine reliability/quality claims. Material lots reconcile by states. Direct labor, material issues and variable overhead events are tracked; complete payroll, fixed overhead, WIP/FG/COGS valuation and financial statements remain future work. Validation tests do not yet establish all routing/attempt and maintenance state invariants. No production deployment or change to Ghost Warehouse. No predictive model yet.

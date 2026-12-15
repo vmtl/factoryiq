@@ -1,0 +1,29 @@
+{
+  "version": "0.3.0",
+  "seed": 20251201,
+  "scenario_id": "baseline",
+  "daily_plan_by_sku": {
+    "WP-TC-SS-01": 18,
+    "WP-TC-SS-02": 18,
+    "WP-TC-TS-01": 14,
+    "WP-TC-TS-02": 14,
+    "WP-CH-01": 8,
+    "WP-CH-02": 8
+  },
+  "opening_stock_buffer_workdays": 4,
+  "reorder_buffer_workdays": 3,
+  "order_lot_workdays": 7,
+  "wip_limit": 100,
+  "demand_multiplier_min": 0.75,
+  "demand_multiplier_max": 1.25,
+  "customer_due_days": 5,
+  "transit_days": 2,
+  "quality_fail_probability": {
+    "TST": 0.035,
+    "QC": 0.018
+  },
+  "irrecoverable_failure_probability": 0.25,
+  "preventive_maintenance_minutes": 30,
+  "break_start_minute_from_shift": 240,
+  "source_type": "synthetic"
+}
