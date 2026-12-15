@@ -19,11 +19,22 @@ def main():
     ap.add_argument("--pilot",type=Path,required=True)
     ap.add_argument("--finance",type=Path,required=True)
     ap.add_argument("--out",type=Path,required=True)
+    ap.add_argument("--annual-root",type=Path,help="Validated full-year workflow snapshot (separate from December)")
     a=ap.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     pilot_report=json.loads((a.pilot/"validation.json").read_text())
     finance_report=json.loads((a.finance/"finance_validation.json").read_text())
     if not pilot_report["passed"] or not finance_report["passed"]: raise ValueError("Input artifact failed validation")
+    if a.annual_root:
+        if a.pilot.resolve()!=(a.annual_root/"production").resolve() or a.finance.resolve()!=(a.annual_root/"finance").resolve():
+            raise ValueError("Annual sources must come from same artifact root")
+        for filename in ("analytics/analytics_validation.json","monthly_validation.json"):
+            if not json.loads((a.annual_root/filename).read_text())["passed"]:
+                raise ValueError(f"Annual input failed validation: {filename}")
+        if finance_report["scenario_id"]!="annual_baseline" or not all(pilot_report.get("annual_checks",{}).values()) or len(pilot_report.get("annual_checks",{}))!=5:
+            raise ValueError("Expected validated annual baseline")
+    elif finance_report["scenario_id"]=="annual_baseline":
+        raise ValueError("Annual source requires --annual-root for correct lineage")
     db=a.out/"factoryiq.duckdb"
     if db.exists(): raise FileExistsError("Use a new output directory; bronze snapshots are not overwritten")
     con=duckdb.connect(str(db))
@@ -34,6 +45,13 @@ def main():
     manifest={"source_type":"synthetic","pilot_workflow_run":49553803965,"finance_workflow_run":49569282706,
       "finance_db_sha256":sha(finance_db),"pilot_report_sha256":sha(a.pilot/"validation.json"),
       "finance_report_sha256":sha(a.finance/"finance_validation.json"),"tables":{}}
+    if a.annual_root:
+        manifest.update(pilot_workflow_run=49606411563,finance_workflow_run=49606411563,
+                        source_scope="annual_2025",
+                        monthly_report_sha256=sha(a.annual_root/"monthly_validation.json"),
+                        analytics_report_sha256=sha(a.annual_root/"analytics/analytics_validation.json"))
+    else:
+        manifest["source_scope"]="december_2025_pilot"
     for name in PILOT:
         path=a.pilot/"parquet"/f"{name}.parquet"
         con.execute(f"CREATE TABLE bronze.{name} AS SELECT * FROM read_parquet('{quoted(path)}')")

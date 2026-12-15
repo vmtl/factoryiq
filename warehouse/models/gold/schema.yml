@@ -26,3 +26,10 @@ models:
     description: Synthetic reporting model mart_fin_plant_statement; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
   - name: mart_operation_fact
     description: Synthetic reporting model mart_operation_fact; see docs/WAREHOUSE.md and prior validated KPI/finance methodology.
+
+  - name: mart_monthly_plant
+    description: Calendar-month flows and month-end balances, revenue and COGS recognized at dispatch. Integer cents. Not a full company income statement.
+  - name: mart_monthly_station
+    description: True local-calendar-month station rollup; OEE derived from summed minutes, not averaged ratios.
+  - name: mart_due_month_service
+    description: Cohorts by due month, including unmatured lines; OTIF numerator and denominator are order lines, not units.

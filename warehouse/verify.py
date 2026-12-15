@@ -35,6 +35,12 @@ def main():
         compare("gold_"+name,f"gold.mart_{name}",f"verified.analytics.{name}")
     for name in ("raw_inventory","sku_margin","plant_statement"):
         compare("gold_fin_"+name,f"gold.mart_fin_{name}",f"verified.finance.{name}")
+    if manifest.get("source_scope")=="annual_2025":
+        compare("gold_monthly_plant","gold.mart_monthly_plant","verified.annual.monthly_plant")
+        compare("gold_monthly_station","gold.mart_monthly_station","verified.annual.monthly_station")
+        for relation,expected in [("mart_monthly_plant",12),("mart_monthly_station",84),("mart_daily_production",365)]:
+            actual=con.execute(f"SELECT count(*) FROM gold.{relation}").fetchone()[0]
+            checks["annual_grain_"+relation]={"passed":actual==expected,"actual":actual,"expected":expected}
     reference.close()
     tmp.cleanup()
     checks["source_unchanged"]={"passed":hashlib.sha256(src.read_bytes()).hexdigest()==before}
@@ -46,7 +52,7 @@ def main():
         con.execute(f"COPY (SELECT * FROM gold.{name} ORDER BY ALL) TO '{p}' (FORMAT PARQUET,COMPRESSION ZSTD)")
     con.close()
     result={"passed":all(x["passed"] for x in checks.values()),"checks":checks,"bronze_tables":len(manifest["tables"]),"gold_tables":gold,
-     "bronze_rows":sum(x["rows"] for x in manifest["tables"].values()),"source_type":"synthetic"}
+     "bronze_rows":sum(x["rows"] for x in manifest["tables"].values()),"source_type":"synthetic","source_scope":manifest.get("source_scope")}
     (a.out/"warehouse_validation.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
     print(json.dumps(result,indent=2,sort_keys=True))
     if not result["passed"]: raise SystemExit(1)

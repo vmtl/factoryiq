@@ -1,0 +1,41 @@
+name: Annual dbt manufacturing warehouse
+on:
+  push:
+    paths:
+      - 'warehouse/**'
+      - '.github/workflows/warehouse-annual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  annual-warehouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FACTORYIQ_DBT_PATH: ${{ github.workspace }}/build/annual-warehouse/factoryiq.duckdb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r warehouse/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: annual-manufacturing-history
+          run-id: 49606411563
+          github-token: ${{ github.token }}
+          path: build/annual-source
+      - run: python warehouse/ingest.py --pilot build/annual-source/production --finance build/annual-source/finance --annual-root build/annual-source --out build/annual-warehouse
+      - run: dbt build --project-dir warehouse --profiles-dir warehouse
+      - run: cp warehouse/target/run_results.json build/annual-warehouse/dbt_build_results.json
+      - run: dbt docs generate --project-dir warehouse --profiles-dir warehouse
+      - run: cp warehouse/target/manifest.json warehouse/target/catalog.json warehouse/target/index.html build/annual-warehouse/
+      - run: pip freeze > build/annual-warehouse/resolved_dependencies.txt
+      - run: python warehouse/verify.py --out build/annual-warehouse --finance build/annual-source/finance
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: annual-dbt-warehouse
+          path: build/annual-warehouse/
+          retention-days: 30
