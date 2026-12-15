@@ -1,0 +1,184 @@
+{
+  "version": "0.1.0",
+  "status": "proposed_synthetic_design",
+  "facility": {
+    "id": "WP-PLT-01",
+    "manufacturer": "Williams Performance",
+    "ghost_supplier_code": "SUP-003",
+    "timezone": "America/Chicago",
+    "location": "fictional facility; physical location unspecified",
+    "workdays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "shift_minutes": 480,
+    "break_minutes": 30,
+    "shifts": [
+      {
+        "id": "A",
+        "start": "06:00",
+        "end": "14:00"
+      },
+      {
+        "id": "B",
+        "start": "14:00",
+        "end": "22:00"
+      }
+    ],
+    "pilot_start": "2025-12-01",
+    "pilot_end": "2025-12-31",
+    "holiday_calendar": "not modeled in v0.1"
+  },
+  "stations": [
+    {
+      "id": "FIN",
+      "name": "Housing precision finishing",
+      "resources": 2,
+      "operators_per_shift": 2
+    },
+    {
+      "id": "ROT",
+      "name": "Rotor/CHRA assembly",
+      "resources": 2,
+      "operators_per_shift": 2
+    },
+    {
+      "id": "BAL",
+      "name": "Balancing",
+      "resources": 1,
+      "operators_per_shift": 1
+    },
+    {
+      "id": "ASM",
+      "name": "Full turbo assembly",
+      "resources": 2,
+      "operators_per_shift": 2
+    },
+    {
+      "id": "TST",
+      "name": "Final functional test",
+      "resources": 1,
+      "operators_per_shift": 1
+    },
+    {
+      "id": "QC",
+      "name": "Final inspection and release",
+      "resources": 1,
+      "operators_per_shift": 1
+    },
+    {
+      "id": "PKG",
+      "name": "Packaging",
+      "resources": 1,
+      "operators_per_shift": 1
+    }
+  ],
+  "support_roles_per_shift": {
+    "material_handler": 1,
+    "shift_lead": 1
+  },
+  "day_support_roles": {
+    "maintenance_technician": 1,
+    "production_planner": 1,
+    "quality_engineer": 1
+  },
+  "products": [
+    {
+      "sku": "WP-TC-SS-01",
+      "family": "single_scroll_turbo",
+      "variant": "compact",
+      "ghost_sku": null
+    },
+    {
+      "sku": "WP-TC-SS-02",
+      "family": "single_scroll_turbo",
+      "variant": "large",
+      "ghost_sku": null
+    },
+    {
+      "sku": "WP-TC-TS-01",
+      "family": "twin_scroll_turbo",
+      "variant": "compact",
+      "ghost_sku": null
+    },
+    {
+      "sku": "WP-TC-TS-02",
+      "family": "twin_scroll_turbo",
+      "variant": "large",
+      "ghost_sku": null
+    },
+    {
+      "sku": "WP-CH-01",
+      "family": "replacement_chra",
+      "variant": "compact",
+      "ghost_sku": null
+    },
+    {
+      "sku": "WP-CH-02",
+      "family": "replacement_chra",
+      "variant": "large",
+      "ghost_sku": null
+    }
+  ],
+  "routing_minutes": {
+    "single_scroll_turbo": {
+      "FIN": 14,
+      "ROT": 10,
+      "BAL": 8,
+      "ASM": 12,
+      "TST": 8,
+      "QC": 4,
+      "PKG": 4
+    },
+    "twin_scroll_turbo": {
+      "FIN": 16,
+      "ROT": 10,
+      "BAL": 8,
+      "ASM": 14,
+      "TST": 9,
+      "QC": 4,
+      "PKG": 4
+    },
+    "replacement_chra": {
+      "ROT": 10,
+      "BAL": 8,
+      "TST": 6,
+      "QC": 4,
+      "PKG": 3
+    }
+  },
+  "planning_mix": {
+    "single_scroll_turbo": 0.45,
+    "twin_scroll_turbo": 0.35,
+    "replacement_chra": 0.2
+  },
+  "zones": [
+    "receiving",
+    "raw_materials",
+    "finishing",
+    "rotor_assembly",
+    "balancing",
+    "turbo_assembly",
+    "functional_test",
+    "quality_hold",
+    "packaging",
+    "finished_goods",
+    "dispatch",
+    "maintenance"
+  ],
+  "customer_channels": [
+    "Ghost Warehouse (prospective; unmapped)",
+    "fictional wholesale distributors",
+    "fictional direct aftermarket accounts"
+  ],
+  "ghost_integration": {
+    "source_commit": "b2b82f0645067fec9754c2e5226b96305949ad3e",
+    "lead_time_days": 10,
+    "on_time_target_pct": 98,
+    "minimum_order_usd": 2000,
+    "status": "unmapped; no historical turbo orders asserted"
+  }
+}
