@@ -1,4 +1,4 @@
-# FactoryIQ warehouse v0.7 — implementation candidate
+# FactoryIQ warehouse v0.7 — validated batch baseline
 
 ## Architecture
 - Bronze: 27 original typed Parquet tables from validated manufacturing pilot run 49553803965 and four serial/payroll/overhead accounting tables from validated finance run 49569282706. Ingestion verifies source report status, matching run manifest, original Parquet row parity against the finance DB, and records hashes. No source mutation. One local DuckDB file holds three schemas.
@@ -16,3 +16,6 @@ dbt build --project-dir warehouse --profiles-dir warehouse
 dbt docs generate --project-dir warehouse --profiles-dir warehouse
 python warehouse/verify.py --out build/warehouse --finance build/finance-source
 ```
+
+## Executed evidence — December 15, 2026
+[Successful run 49603465262](https://github.com/vmtl/factoryiq/actions/runs/49603465262), commit 030284b185ee2afc805d099fba65e958bf6bfe99, artifact 16910717298. 31 bronze tables, 123,647 bronze rows (includes multiple fact grains and finance derivatives, not unique events), 45 dbt table models (32 silver and 13 gold), 150/150 dbt data tests, 44/44 cross-layer checks. The 12 pre-existing gold reports exactly match their validated references as row multisets; the new operation fact contains 12,269 rows with tested coverage. Catalog and manifest generated. Initial run built all models and passed all dbt tests but final cross-database reference-view evaluation failed; fixed by evaluating reference views in their original read-only database connection, then comparing Parquet snapshots. No source or metric changes. The artifact includes DuckDB, gold Parquet, lineage documentation, resolved dependencies and validation reports. Separate telemetry experiment not ingested yet. No cloud warehouse, production deployment or changes to Ghost Warehouse.
