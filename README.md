@@ -3,7 +3,7 @@ Manufacturing intelligence and data engineering platform for automotive turbocha
 
 FactoryIQ models Mack-Arthur Turbo Systems, the fictional manufacturing division of Williams Performance (Ghost Warehouse supplier SUP-003). The proposed plant will produce aftermarket turbochargers and replacement CHRAs. All operational data will be synthetic; no BMW affiliation, verified fitment or real-world performance claims.
 
-**Status:** December 2025 baseline pilot validated; SQL manufacturing analytics validated (31 checks); management accounting validated (28 checks); predictive maintenance experiment executed (40 checks across data and model stages). dbt warehouse validated (45 models, 150 dbt tests and 44 cross-layer checks). Full-year manufacturing history validated; fixed-order production planning experiment validated; annual dbt warehouse validated (48 models, 154 dbt tests, 49 cross-layer checks). Weekly demand forecasting and availability-target study under validation. No deployed analytics yet.
+**Status:** December 2025 baseline pilot validated; SQL manufacturing analytics validated (31 checks); management accounting validated (28 checks); predictive maintenance experiment executed (40 checks across data and model stages). dbt warehouse validated (45 models, 150 dbt tests and 44 cross-layer checks). Full-year manufacturing history validated; fixed-order production planning experiment validated; annual dbt warehouse validated (48 models, 154 dbt tests, 49 cross-layer checks). Weekly demand forecasting and availability-target study validated (6 unit tests, 19 study checks). No deployed analytics yet.
 
 - [Project charter and roadmap](docs/PROJECT_CHARTER.md)
 - [Operating model and capacity assumptions](docs/OPERATING_MODEL.md)
@@ -41,5 +41,6 @@ FactoryIQ models Mack-Arthur Turbo Systems, the fictional manufacturing division
 - [Annual warehouse and BI reporting contract](docs/ANNUAL_WAREHOUSE.md)
 - [Validated annual dbt warehouse](https://github.com/vmtl/factoryiq/actions/runs/49632249877)
 - [Demand forecasting and planning study](docs/DEMAND_FORECAST.md)
+- [Validated weekly forecast backtest and target sensitivity](https://github.com/vmtl/factoryiq/actions/runs/49634163554)
 
 Stack: Python, Parquet, DuckDB, dbt and GitHub Actions. Ghost Warehouse remains independent; future integration uses an isolated, versioned data contract, not a production database modification.
