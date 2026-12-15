@@ -1,0 +1,28 @@
+name: Predictive maintenance experiment
+on:
+  push:
+    paths:
+      - 'ml/**'
+      - 'config/reliability_experiment.json'
+      - '.github/workflows/reliability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reliability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r ml/requirements.txt
+      - run: python ml/experiment.py
+      - run: python ml/train.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: predictive-maintenance
+          path: build/reliability/
+          retention-days: 30

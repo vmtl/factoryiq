@@ -1,0 +1,46 @@
+{
+  "version": "0.6.0",
+  "source_type": "synthetic",
+  "start_date": "2025-01-01",
+  "end_date": "2025-12-31",
+  "timezone": "America/Chicago",
+  "sample_minutes": 15,
+  "horizon_operating_hours": 8,
+  "seed": 20251215,
+  "instrumented_resources": [
+    "FIN-01",
+    "FIN-02",
+    "BAL-01",
+    "TST-01"
+  ],
+  "scenarios": [
+    {
+      "id": "degradation",
+      "hazard_multiplier": 1,
+      "mode": "condition"
+    },
+    {
+      "id": "lower_hazard",
+      "hazard_multiplier": 0.7,
+      "mode": "condition"
+    },
+    {
+      "id": "memoryless_control",
+      "hazard_multiplier": 1,
+      "mode": "memoryless"
+    }
+  ],
+  "idle_probability": 0.08,
+  "preventive_service_slots": 2,
+  "initial_damage": 0.05,
+  "split_dates": {
+    "validation_start": "2025-08-01",
+    "test_start": "2025-10-01"
+  },
+  "purge_calendar_days": 7,
+  "alert_cost": {
+    "false_alert": 1,
+    "missed_failure_episode": 10
+  },
+  "scope": "Independent resource reliability experiment; separate from production pilot; no shared technician or production scheduling constraints."
+}
