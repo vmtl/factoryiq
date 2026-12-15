@@ -1,0 +1,34 @@
+name: Manufacturing financial validation
+on:
+  push:
+    paths:
+      - 'finance/**'
+      - '.github/workflows/finance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  finance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: manufacturing-analytics
+          run-id: 49568030199
+          github-token: ${{ github.token }}
+          path: build/source
+      - run: python finance/build.py --source build/source/factoryiq_analytics.duckdb --source-report build/source/analytics_validation.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: manufacturing-finance
+          path: build/finance/
+          if-no-files-found: warn
+          retention-days: 30
