@@ -7,7 +7,7 @@ Validated SQL analytics layer (31 checks, [run 49568030199](https://github.com/v
 - Throughput: calendar-day movement counts, zero opening WIP and FG as defined by this baseline. End-of-day cumulative balance. Do not interpret daily starts and releases as same cohort.
 - Customer service: dispatch fill rate = dispatched/ordered, includes all orders; delivery OTIF = order lines fully accepted by due time / lines whose due times fall before the exclusive local end-of-pilot boundary. Future-due lines excluded, overdue incomplete lines fail. Receipt and dispatch are separate. No actual Ghost Warehouse orders.
 - Materials: per material/UOM opening + supplier receipts = raw closing + WIP closing + incorporated + scrap; incorporated includes components in dispatched and retained finished units.
-- Financials: dispatch revenue, material issues, direct labor, variable overhead. Tracked costs are not full COGS or operating expenses. No profit claim pending accounting reconciliation.
+- Financials: dispatch revenue, material issues, direct labor, variable overhead. Tracked costs are not full COGS or operating expenses. This KPI layer makes no profit claim; separate validated management accounting is documented in FINANCE.md.
 - Output: analytics DuckDB copy, nine CSV views and analytics_validation.json with source hash, source manifest and cross-layer checks. Requires successful source report. CI downloads a pinned baseline artifact; after its expiration rerun the same seed/config at the source commit, verify evidence and repoint explicitly. This is not yet a dbt model or production deployment.
 
 ## Run locally or in CI
