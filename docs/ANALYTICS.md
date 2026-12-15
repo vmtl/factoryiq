@@ -1,0 +1,14 @@
+# Manufacturing analytics — v0.4
+Candidate SQL analytics layer for the verified December 2025 synthetic pilot. Source run [49553803965](https://github.com/vmtl/factoryiq/actions/runs/49553803965), commit 1383033bde2602da6b10aaf2ad21d29a80c1afd2, artifact manufacturing-pilot. Source database is copied, never mutated. No Neon or external deployment.
+
+## Metric contract
+- Equipment: resource × shift grid, clipped resource-state intervals, breaks excluded from planned production minutes. Availability = run/planned. Performance = ideal minutes of all attempts/run. Weighted quality = ideal minutes of first-pass successful operations/all ideal minutes; repeat operations count as quality loss in this conservative convention. OEE = first-pass ideal minutes/planned minutes; when all factors defined this equals availability × performance × weighted quality. Idle shifts retain OEE=0 when planned time is positive; undefined ratios are null. Aggregation uses sums of denominators and numerators, not means of percentages. Station OEE is not factory/line OEE. Fixed standard cycle times mean performance has little variation in this pilot. Maintenance state minutes exclude breaks and off-shift repairs; actual technician minutes are separate. DOWN includes waits for maintenance.
+- Quality: completed-cohort unit first-pass yield = released units with no recorded quality failure / (released + scrapped). Unfinished WIP excluded; recovered units separately identified. Operation first-pass yield uses first attempts at each station.
+- Throughput: calendar-day movement counts, zero opening WIP and FG as defined by this baseline. End-of-day cumulative balance. Do not interpret daily starts and releases as same cohort.
+- Customer service: dispatch fill rate = dispatched/ordered, includes all orders; delivery OTIF = order lines fully accepted by due time / lines whose due times fall before the exclusive local end-of-pilot boundary. Future-due lines excluded, overdue incomplete lines fail. Receipt and dispatch are separate. No actual Ghost Warehouse orders.
+- Materials: per material/UOM opening + supplier receipts = raw closing + WIP closing + incorporated + scrap; incorporated includes components in dispatched and retained finished units.
+- Financials: dispatch revenue, material issues, direct labor, variable overhead. Tracked costs are not full COGS or operating expenses. No profit claim pending accounting reconciliation.
+- Output: analytics DuckDB copy, nine CSV views and analytics_validation.json with source hash, source manifest and cross-layer checks. Requires successful source report. CI downloads a pinned baseline artifact; after its expiration rerun the same seed/config at the source commit, verify evidence and repoint explicitly. This is not yet a dbt model or production deployment.
+
+## Run locally or in CI
+python analytics/build.py --source build/pilot/factoryiq.duckdb --baseline-report build/pilot/validation.json

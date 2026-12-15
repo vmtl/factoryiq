@@ -1,5 +1,5 @@
 # December 2025 pilot — Mack-Arthur Plant 01
-Status: implementation candidate, awaiting CI. All data synthetic.
+Status: baseline CI passed, [run 49553803965](https://github.com/vmtl/factoryiq/actions/runs/49553803965). 1,840 starts, 1,813 released, 20 scrapped, 7 ending WIP, 1,794 dispatched against 1,833 ordered. $814,600 modeled dispatch revenue, not profit. All data synthetic.
 
 ## Policies
 23 weekdays, two shifts; 80 planned starts per workday (1,840 planned units), SKU mix 18/18/14/14/8/8. Actual starts depend on WIP cap, material and workstation availability. No initial WIP or finished goods; explicit opening raw-material lots cover estimated lead-time consumption plus four workdays. Reorder at lead-time consumption plus three days using inventory position (on hand plus open orders); order at least seven workdays of demand. Suppliers arrive on deterministic calendar lead times; no supplier delay experiment yet. FIFO raw lots and finished goods; customer demand varies 75–125% of plan, five calendar-day due dates, two-day shipping transit. Three fictional customers; Ghost Warehouse excluded from pilot.
