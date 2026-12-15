@@ -3,7 +3,7 @@ Manufacturing intelligence and data engineering platform for automotive turbocha
 
 FactoryIQ models Mack-Arthur Turbo Systems, the fictional manufacturing division of Williams Performance (Ghost Warehouse supplier SUP-003). The proposed plant will produce aftermarket turbochargers and replacement CHRAs. All operational data will be synthetic; no BMW affiliation, verified fitment or real-world performance claims.
 
-**Status:** December 2025 baseline pilot validated; SQL manufacturing analytics validated (31 checks); management accounting validated (28 checks); predictive maintenance experiment executed (40 checks across data and model stages). dbt warehouse validated (45 models, 150 dbt tests and 44 cross-layer checks). Full-year manufacturing history validated; fixed-order production planning experiment validated; annual dbt warehouse validated (48 models, 154 dbt tests, 49 cross-layer checks). Weekly demand forecasting and availability-target study validated (6 unit tests, 19 study checks). Constrained weekly inventory planning study validated (6 unit tests, 18 study checks). Interactive dashboard validated (12 export integrity checks, 28 browser checks); offline demo available; no external deployment yet.
+**Status:** December 2025 baseline pilot validated; SQL manufacturing analytics validated (31 checks); management accounting validated (28 checks); predictive maintenance experiment executed (40 checks across data and model stages). dbt warehouse validated (45 models, 150 dbt tests and 44 cross-layer checks). Full-year manufacturing history validated; fixed-order production planning experiment validated; annual dbt warehouse validated (48 models, 154 dbt tests, 49 cross-layer checks). Weekly demand forecasting and availability-target study validated (6 unit tests, 19 study checks). Constrained weekly inventory planning study validated (6 unit tests, 18 study checks). Interactive dashboard validated (12 export integrity checks, 28 browser checks); offline demo available. Isolated Ghost Warehouse supplier exchange validated (4 unit tests, 33 reconciliation checks, 12 browser checks); static portfolio build verified.
 
 - [Project charter and roadmap](docs/PROJECT_CHARTER.md)
 - [Operating model and capacity assumptions](docs/OPERATING_MODEL.md)
@@ -45,7 +45,10 @@ FactoryIQ models Mack-Arthur Turbo Systems, the fictional manufacturing division
 - [Constrained inventory planning study](docs/INVENTORY_STUDY.md)
 - [Validated inventory policy comparison](https://github.com/vmtl/factoryiq/actions/runs/49636008680)
 - [Interactive dashboard and metric contract](docs/DASHBOARD.md)
+- [Ghost Warehouse supplier integration methodology and results](docs/SUPPLIER_INTEGRATION.md)
+- [Validated supplier integration and portfolio bundle](https://github.com/vmtl/factoryiq/actions/runs/49641073920)
+- [Static portfolio entrypoint](public-demo/index.html) (download all three HTML files to the same folder for offline navigation)
 - [Download standalone dashboard](demo/index.html) (use GitHub's Download raw file button)
 - [Validated dashboard build and downloadable bundle](https://github.com/vmtl/factoryiq/actions/runs/49638487777)
 
-Stack: Python, Parquet, DuckDB, dbt and GitHub Actions. Ghost Warehouse remains independent; future integration uses an isolated, versioned data contract, not a production database modification.
+Stack: Python, Parquet, DuckDB, dbt and GitHub Actions. Ghost Warehouse remains independent; the isolated supplier replay uses a versioned proposed SKU extension and read-only snapshots, not a production database modification.

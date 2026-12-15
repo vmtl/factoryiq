@@ -36,3 +36,6 @@ Reproduce the December run and query a table yourself. Write a grouped SQL query
 
 ## Links
 README.md, docs/PILOT.md, docs/ANALYTICS.md, docs/FINANCE.md, docs/WAREHOUSE.md, docs/RELIABILITY_EXPERIMENT.md and docs/INTERVIEW_ML.md. December and annual results above are separately labeled; do not add them together.
+
+## Matched supplier exchange (validated)
+Lead with the business problem: a warehouse can receive the same quantity by year end while customers experience delays. Williams Performance is already supplier SUP-003 in Ghost Warehouse; the six turbo SKUs are proposed extensions, not historical products. In a separate replay, 4,113 packed serials were reserved (every fifth per SKU). 50 weekly POs (300 lines) request 3,500 units. The five-day April transit shock preserves all orders, factory dispatches and downstream demand but reduces due-line OTIF from 100% to 90% and increases backlog exposure from 0 to 1,750 unit-days; closing backlog returns to zero. Describe the method as matched deterministic scenario analysis, not a production integration, forecast or realized business loss. Practice joining PO, ASN, receipt and serial on the right grain, explaining why a multi-ASN line is counted once. See docs/SUPPLIER_INTEGRATION.md for SQL. Discuss that the 100% normal case is intentionally idealized and does not establish external performance.

@@ -50,3 +50,23 @@ on r.scenario=s.scenario and r.shipment_id=s.shipment_id
 where r.receipt_id like 'GRN-%' order by r.scenario,r.receipt_id limit 10;
 ```
 Explain why a backlog unit-day is exposure, not monetary loss. Personally run the SQL and verify a receipt chain before presenting this as a demonstrated skill. State that AI assisted implementation and that the experiment uses a fictional warehouse and factory.
+
+## Validated results — December 15, 2026
+[Successful workflow 49641073920](https://github.com/vmtl/factoryiq/actions/runs/49641073920), commit d5fbe2d2a9834113451d0748be45594cd4492099; [ZIP artifact](https://github.com/vmtl/factoryiq/actions/runs/49641073920/artifacts/16927686477). Four replay unit tests, 33 reconciliation gates and 12 Chromium checks passed. The warehouse database was unchanged. The first full-data run stopped when the DuckDB Python adapter tried to import optional pytz; emitting UTC strings directly in SQL resolved the dependency issue without changing allocation or relaxing validation.
+
+| Measure | Normal | April disruption |
+|---|---:|---:|
+| Released source serials reserved (shared) | 4,113 | 4,113 |
+| Purchase orders / lines | 50 / 300 | 50 / 300 |
+| Units dispatched / received | 3,500 / 3,500 | 3,500 / 3,500 |
+| Due PO lines in full and on time | 300 | 270 |
+| Supplier OTIF | 100% | 90% |
+| Downstream same-day units filled | 3,500 | 3,150 |
+| Same-day demand fill | 100% | 90% |
+| Customer backlog unit-days | 0 | 1,750 |
+| Maximum daily backlog units | 0 | 70 |
+| Year-end warehouse backlog | 0 | 0 |
+| Reserved units left in factory stock | 613 | 613 |
+| Modeled value received | $1,588,000 | $1,588,000 |
+
+Normal performance is idealized by a sufficiently stocked alternate allocation and matched scheduled demand. Disruption makes 30 lines late (350 units), but the annual receipts and ending stock/backlog are unchanged. 1,750 unit-days = 350 units waiting five days (not lost sales). No empirical evidence supports the assumption that a real supplier would perform at 100% or 90%; this is an isolated controlled scenario. The generated public demo files were copied intact from the validated artifact into public-demo/ for durable review; manufacturing.html is the existing validated offline demo.
