@@ -1,4 +1,4 @@
-"""Management cost accounting derived from the immutable December baseline."""
+"""Management cost accounting derived from a validated synthetic baseline."""
 import argparse
 import hashlib
 import json
@@ -16,7 +16,7 @@ def rounded(n,d):
     """Nonnegative rational rounded half up; used for new overhead allocations."""
     return (2*n+d)//(2*d)
 
-def build(source, source_report, out):
+def build(source, source_report, out, config_dir=None, bulk=False):
     source=source.resolve()
     report=json.loads(source_report.read_text())
     if not report["passed"]: raise ValueError("Analytics source did not pass")
@@ -29,7 +29,8 @@ def build(source, source_report, out):
     con.execute("SET TimeZone='UTC'")
     con.execute("CREATE SCHEMA IF NOT EXISTS finance")
     config_files=("factory_design.json","master_data.json","pilot_policy.json")
-    raw=[(ROOT/"config"/f).read_bytes() for f in config_files]
+    config_dir=Path(config_dir) if config_dir is not None else ROOT/"config"
+    raw=[(config_dir/f).read_bytes() for f in config_files]
     config_hash=hashlib.sha256(b"\0".join(raw)).hexdigest()
     d,m,p=map(json.loads,raw)
     policy=m["cost_model"]
@@ -120,7 +121,14 @@ def build(source, source_report, out):
     eq("known_dispositions",sum(state not in ("WIP","PACKED","SHIPPED","SCRAP") for s,k,state in units),0)
     def table(name,columns,data):
         con.execute(f"CREATE OR REPLACE TABLE finance.{name} ({columns})")
-        if data: con.executemany(f"INSERT INTO finance.{name} VALUES ("+",".join("?" for _ in data[0])+")",data)
+        if data:
+            if bulk:
+                import sys
+                sys.path.insert(0,str(ROOT/"scripts"))
+                from bulk_load import copy_rows
+                copy_rows(con,f"finance.{name}",data)
+            else:
+                con.executemany(f"INSERT INTO finance.{name} VALUES ("+",".join("?" for _ in data[0])+")",data)
     provenance="run_id VARCHAR,scenario_id VARCHAR,source_type VARCHAR,"
     table("unit_cost",provenance+"serial_id VARCHAR,sku VARCHAR,disposition VARCHAR,material_cents BIGINT,direct_labor_cents BIGINT,variable_overhead_cents BIGINT,allocated_fixed_cents BIGINT,total_cost_cents BIGINT,revenue_cents BIGINT",unit_data)
     table("payroll_day",provenance+"local_date DATE,employee_id VARCHAR,role VARCHAR,paid_minutes BIGINT,production_minutes BIGINT,loaded_payroll_cents BIGINT,assigned_direct_cents BIGINT,period_payroll_cents BIGINT",payroll)

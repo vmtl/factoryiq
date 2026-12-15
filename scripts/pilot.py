@@ -13,12 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ("factory_design.json", "master_data.json", "pilot_policy.json")
 ORDER = ("FIN", "ROT", "BAL", "ASM", "TST", "QC", "PKG")
 
-def inputs():
-    raw = [(ROOT / "config" / name).read_bytes() for name in CONFIG]
+def inputs(config_dir=None):
+    config_dir = Path(config_dir) if config_dir is not None else ROOT / "config"
+    raw = [(config_dir / name).read_bytes() for name in CONFIG]
     return [json.loads(b) for b in raw], hashlib.sha256(b"\0".join(raw)).hexdigest()
 
-def simulate(seed=None):
-    (d, m, p), digest = inputs()
+def simulate(seed=None, config_dir=None):
+    (d, m, p), digest = inputs(config_dir)
     seed = p["seed"] if seed is None else seed
     rng = random.Random(seed)
     run = f"pilot-{seed}-{digest[:12]}"
@@ -254,7 +255,7 @@ def simulate(seed=None):
         fact("supplier_purchase_order",po["id"],po["mid"],po["sup"],po["qty"],ts(po["start"]),ts(po["due"]),po["lot"])
     return rows
 
-def write_database(rows, out):
+def write_database(rows, out, bulk=False):
     import duckdb
     out.mkdir(parents=True,exist_ok=True)
     path=out/"factoryiq.duckdb"
@@ -269,7 +270,11 @@ def write_database(rows, out):
         for table in tables:
             records=rows[table]
             if records:
-                con.executemany(f"INSERT INTO {table} VALUES ("+",".join("?" for _ in records[0])+")",records)
+                if bulk:
+                    from bulk_load import copy_rows
+                    copy_rows(con, table, records)
+                else:
+                    con.executemany(f"INSERT INTO {table} VALUES ("+",".join("?" for _ in records[0])+")",records)
         con.execute("COMMIT")
     except Exception:
         con.execute("ROLLBACK"); con.close(); raise
