@@ -50,6 +50,7 @@ jobs:
           github-token: ${{ github.token }}
           path: build/dashboard-sources/reliability
       - run: python dashboard/export.py --warehouse build/dashboard-sources/warehouse --service build/dashboard-sources/service --forecast build/dashboard-sources/forecast --inventory build/dashboard-sources/inventory --reliability build/dashboard-sources/reliability --out build/dashboard
+      - run: cmp demo/index.html build/dashboard/index.html
       - run: python dashboard/test_browser.py --dashboard build/dashboard
       - uses: actions/upload-artifact@v4
         if: success()
