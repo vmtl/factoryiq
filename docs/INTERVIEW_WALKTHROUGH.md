@@ -25,6 +25,9 @@ Describe the objective as forecasting ordered demand, not sales or shipped units
 ## Constrained inventory decision (validated)
 Translate a forecast into a plan by subtracting opening finished stock, adding prior backlog and a calibrated buffer, then dividing by estimated completion yield. Allocate subject to modeled starts, station standard-minute budgets and stock space. Explain why this is a simplified weekly replay, why it is not order-level OTIF or a globally optimal schedule, and why assumed holding/backlog exposure cannot be presented as profit. In the 13-week synthetic weekly replay, adaptive q90 ended at 3 backorders and 36 FG versus fixed 88 at 55 and 78, with 8 more starts in total. Same-week unit dispatch was only 64.94% versus 63.06%, so do not conflate closure with timely service. The simplified score is lowest for no buffer at a $2 backlog penalty and q90 at higher specified penalties. See docs/INVENTORY_STUDY.md for a SQL exercise and evidence.
 
+## Interactive demo
+Open the generated FactoryIQ dashboard. Begin with annual overview and the fill vs OTIF discrepancy; use customer, SKU and due-month filters to explain order-line versus unit grain. Switch operations month/station filters and explain weighted OEE. Show the separate planning study choices, cost sensitivity and reliability negative control. Use the Data & methodology view to trace a metric to the validated source. Download one view and recreate an aggregation in SQL before claiming proficiency. See docs/DASHBOARD.md.
+
 ## Role-specific emphasis
 Data analyst: business metrics, denominator choice, cost/revenue and recommendation. Data engineer: ingestion, schema/grain, foreign keys, Parquet, dbt lineage, repeatable CI, parity checks. Data scientist: assumptions, target definition, leakage, baselines, model comparison, negative control and uncertainty. For any role, explain the actual work you understand, not every tool in the README.
 

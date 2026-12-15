@@ -1,0 +1,59 @@
+name: FactoryIQ interactive dashboard
+on:
+  push:
+    paths:
+      - 'dashboard/**'
+      - '.github/workflows/dashboard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt playwright==1.51.0
+      - run: python -m playwright install chromium
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49632249877
+          name: annual-dbt-warehouse
+          github-token: ${{ github.token }}
+          path: build/dashboard-sources/warehouse
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49609608236
+          name: service-comparison
+          github-token: ${{ github.token }}
+          path: build/dashboard-sources/service
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49634163554
+          name: demand-forecast-study
+          github-token: ${{ github.token }}
+          path: build/dashboard-sources/forecast
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49636008680
+          name: constrained-inventory-study
+          github-token: ${{ github.token }}
+          path: build/dashboard-sources/inventory
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49601609161
+          name: predictive-maintenance
+          github-token: ${{ github.token }}
+          path: build/dashboard-sources/reliability
+      - run: python dashboard/export.py --warehouse build/dashboard-sources/warehouse --service build/dashboard-sources/service --forecast build/dashboard-sources/forecast --inventory build/dashboard-sources/inventory --reliability build/dashboard-sources/reliability --out build/dashboard
+      - run: python dashboard/test_browser.py --dashboard build/dashboard
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: factoryiq-interactive-dashboard
+          path: build/dashboard/
+          retention-days: 30
